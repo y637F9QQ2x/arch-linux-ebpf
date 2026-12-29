@@ -1,0 +1,31 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "Linux eBPF Architecture",
+  "type": [
+    "architecture",
+    "helper"
+  ],
+  "api": [
+    "python3"
+  ],
+  "description": "Disassemble and lift Linux kernel eBPF objects",
+  "longdescription": "Disassembly and lifting of Linux kernel eBPF bytecode, for relocatable objects built by clang (`-target bpf`) and for raw instruction dumps opened with the architecture chosen by hand.\n\n## Features\n\n- Two architectures, `ebpf` (little endian) and `ebpf_be` (big endian), registered for ELF `e_machine` 247 (EM_BPF), with a calling convention (R1 to R5 arguments, R0 return, R6 to R9 callee-saved) and the platforms `linux-ebpf` and `linux-ebpf_be`.\n- The whole kernel instruction set: 32- and 64-bit ALU and jumps, 16-byte LD_IMM64 with every pseudo form, signed division and modulo, sign-extending moves and loads, byte swaps, atomics (fetch, xchg, cmpxchg, load-acquire, store-release) and `gotol`.\n- Disassembly in the kernel verifier's style (`r0 = *(u32 *)(r1 +8)`, `w1 += 5`, `if r1 > 0x5 goto pc+3`).\n- Low Level IL with the kernel's semantics, including division by zero and 32-bit zero extension.\n- Helper calls named from the 211 helpers of the Linux UAPI header, with typed stubs so that calls carry the helper's name and prototype.\n- An annotation command for relocatable objects: one function per program (named and tagged with the program type and attach target libbpf derives from its section name, labelled as defaults user space may change), sub-programs, map, global-data and function-reference relocations applied as addresses with comments and data references, sub-program and kfunc calls resolved (a reference whose relocation cannot be used is shown as unresolved, not as its encoded bytes).\n- A Markdown report of programs, maps (BTF and legacy definitions), helpers used, externs, relocations and undecodable instructions.\n\n## Usage\n\nOpen an eBPF object: Binary Ninja picks the eBPF architecture from the ELF header. Then run:\n\n- `Plugins > Linux eBPF Architecture > Annotate eBPF Object` to create the program functions, apply the relocations and helper stubs (one undo step) and show the report.\n- `Plugins > Linux eBPF Architecture > Show eBPF Report (No Changes)` for the report alone.\n\nOptions are under `Settings > Linux eBPF Architecture`. The object's BTF types can be applied with the BTF Type Import plugin.",
+  "license": {
+    "name": "MIT",
+    "text": "MIT License\n\nCopyright (c) 2026 Kazuma Matsumoto\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "platforms": [
+    "Darwin",
+    "Linux",
+    "Windows"
+  ],
+  "installinstructions": {
+    "Darwin": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Linux": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Windows": "Install via the Extension Manager (Plugins > Manage Extensions)."
+  },
+  "dependencies": {},
+  "version": "1.0.0",
+  "author": "Kazuma Matsumoto",
+  "minimumbinaryninjaversion": 10601
+}
